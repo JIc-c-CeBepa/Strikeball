@@ -1,0 +1,143 @@
+﻿<Window x:Class="Strikeball.UserCart"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Strikeball"
+        mc:Ignorable="d"
+        Title="Корзина" Height="1080" Width="1920" WindowState="Maximized" Background="#FF1E1E1E">
+    
+    <Window.Resources>
+        <Style x:Key="RoundedButton" TargetType="Button">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#0078D4"/>
+            <Setter Property="BorderBrush" Value="#0078D4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="10"
+                        SnapsToDevicePixels="True">
+                            <ContentPresenter 
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#005A9E"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#004578"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.08*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Grid.ColumnSpan="2" Background="#1915F1">
+            <Label Content="Каталог"
+           Foreground="White"
+           Name="CatalogBackClick"
+           FontSize="30"
+           HorizontalContentAlignment="Center"
+           MouseDown="CatalogBackClick_MouseDown"
+           Width="150"
+           VerticalAlignment="Center"
+           HorizontalAlignment="Left"/>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.12*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="0.3*"/>
+                <ColumnDefinition Width="0.12*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="0.1*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Label Content="Корзина"
+                Foreground="White"
+                
+                FontSize="24"
+                HorizontalContentAlignment="Center"
+                MouseDown="CatalogBackClick_MouseDown"
+                Width="150"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Left"
+                Grid.Column="0"
+                Grid.Row="0"/>
+
+            <Grid Grid.Row="1" Grid.Column="2">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.1*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="0.1*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="0.06*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="0.06*"/>
+                </Grid.RowDefinitions>
+                
+                <Grid Grid.Row="1" Grid.Column="1">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="0.2*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="0.3*"/>
+                        <RowDefinition Height="0.4*"/>
+                    </Grid.RowDefinitions>
+
+                    <Label Foreground="White" FontSize="20" Grid.Row="0"  >
+                        Ваша корзина:
+                    </Label>
+
+                    <Label Foreground="White" FontSize="20" Grid.Row="1" Name="goodsInCartCategoies">
+                        Товары: 
+                    </Label>
+
+                    <Label Foreground="White" FontSize="20" Grid.Row="2" VerticalAlignment="Center" Name="totalSumLb">
+                        Общая стоимость: &#10; 23 105 102 р
+                    </Label>
+
+                    <Button Grid.Row="4"
+                        Content="Создать заказ"
+                        Margin="0,20,0,0"
+                        Name="ConfirmOrder"
+                        Click="ConfirmOrder_Click"
+                        VerticalAlignment="Top"
+                        Style="{StaticResource RoundedButton}"/>
+                </Grid>
+                
+            </Grid>
+            <ListView Grid.Column="1" Grid.Row="1" HorizontalContentAlignment="Stretch" Background="#FF1E1E1E" BorderThickness="0" Name="CartList">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <local:CartGoodControl DataContext="{Binding}" deletButtonClicked="CartGoodControl_deletButtonClicked" amountGoodInCart="CartGoodControl_amountGoodInCart" amountGoodInCartIncrease="CartGoodControl_amountGoodInCartIncrease" amountGoodInCartDecrease="CartGoodControl_amountGoodInCartDecrease" />
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+                
+            </ListView>
+        </Grid>
+    </Grid>
+</Window>

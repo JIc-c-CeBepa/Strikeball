@@ -1,0 +1,16 @@
+﻿<Application x:Class="Strikeball.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Strikeball"
+             StartupUri="Welcome.xaml">
+    <Application.Resources>
+        
+        <DropShadowEffect x:Key="CardShadow"
+                    Color="Black"
+                    Direction="320"
+                    BlurRadius="20"
+                    ShadowDepth="6"
+                    Opacity="0.5"/>
+        
+    </Application.Resources>
+</Application>
